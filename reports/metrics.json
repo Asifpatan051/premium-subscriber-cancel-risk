@@ -1,0 +1,114 @@
+{
+  "rows": {
+    "train": 2489,
+    "test": 1248,
+    "train_positives": 482,
+    "test_positives": 260
+  },
+  "baselines": {
+    "best_single_feature": "days_since_last_listen",
+    "best_single_auc": 0.6654,
+    "email_single_auc": 0.5938,
+    "logistic_regression_auc": 0.6485
+  },
+  "cv_auc": 0.6732,
+  "november_auc": 0.6575,
+  "november_auc_with_email": 0.722,
+  "leak_alarm": false,
+  "base_rate": 0.2083,
+  "top_slice_cancel_rate": {
+    "0.05": 0.2258,
+    "0.1": 0.256,
+    "0.2": 0.288
+  },
+  "lift_top10": 1.229,
+  "top10_unknown_share_of_cancellers": 0.0625,
+  "sep_to_oct_auc": 0.6399,
+  "segments": [
+    {
+      "by": "plan_type",
+      "group": "Duo",
+      "rows": 190,
+      "auc": 0.672
+    },
+    {
+      "by": "plan_type",
+      "group": "Family",
+      "rows": 215,
+      "auc": 0.703
+    },
+    {
+      "by": "plan_type",
+      "group": "Individual",
+      "rows": 681,
+      "auc": 0.649
+    },
+    {
+      "by": "plan_type",
+      "group": "Student",
+      "rows": 162,
+      "auc": 0.652
+    },
+    {
+      "by": "country",
+      "group": "Brazil",
+      "rows": 231,
+      "auc": 0.662
+    },
+    {
+      "by": "country",
+      "group": "Germany",
+      "rows": 210,
+      "auc": 0.674
+    },
+    {
+      "by": "country",
+      "group": "Sweden",
+      "rows": 145,
+      "auc": 0.632
+    },
+    {
+      "by": "country",
+      "group": "UK",
+      "rows": 241,
+      "auc": 0.711
+    },
+    {
+      "by": "country",
+      "group": "US",
+      "rows": 421,
+      "auc": 0.635
+    }
+  ],
+  "brier": 0.2018,
+  "brier_constant": 0.1651,
+  "top_shap": {
+    "days_since_last_listen": 0.42750000953674316,
+    "active_days_30d": 0.10019999742507935,
+    "listening_minutes_30d": 0.08139999955892563,
+    "sessions_30d": 0.052299998700618744,
+    "listen_trend_31_60_vs_61_90": 0.02800000086426735,
+    "listen_trend_30_vs_31_60": 0.02800000086426735,
+    "days_to_renewal": 0.024900000542402267,
+    "listening_minutes_61_90d": 0.01899999938905239,
+    "tenure_months_calc": 0.01889999955892563,
+    "payment_method=google_pay": 0.01730000041425228,
+    "country=Sweden": 0.017000000923871994,
+    "listening_minutes_31_60d": 0.01640000008046627,
+    "skip_rate_30d": 0.016200000420212746,
+    "playlists_created_90d": 0.01489999983459711,
+    "monthly_price": 0.0142000000923872
+  },
+  "best_params": {
+    "max_depth": 4,
+    "learning_rate": 0.04619653781452554,
+    "min_child_weight": 14.238748852944868,
+    "subsample": 0.9008650327664914,
+    "colsample_bytree": 0.5774019702249616,
+    "reg_lambda": 0.0160224220894489,
+    "reg_alpha": 0.14543987787472198,
+    "gamma": 4.177061931659484,
+    "scale_pos_weight": 3.7108955842939157,
+    "n_estimators": 33
+  }
+}

@@ -1,4 +1,4 @@
-# Premium subscriber cancel risk: clean subscriber table
+# Premium subscriber cancel risk
 
 One row per subscriber, labelled with whether they cancelled at their next renewal. Every feature is as of that subscriber's own snapshot date. This table feeds the cancel risk model, which picks who gets an offer before the price goes up.
 
@@ -26,3 +26,15 @@ One row per subscriber, labelled with whether they cancelled at their next renew
 > "Drop `cancellation_survey_reason` from the table. It is written at the moment of cancelling, so it gives the answer away. Keep a copy of the original extract untouched. Prediction date = 2026-11-01: Aug–Oct snapshots are training history, the Nov snapshot is the prediction set, and any fill-in values are calculated from training rows only."
 
 After the drop, the leak check on training rows shows no column scoring near 0.94. The top column is now `price_rise_email_status` at 0.74, which is the email question that's still open.
+
+---
+
+## Stage 2: cancel risk model
+| File | What it is |
+|---|---|
+| `DECISION_NOTE.md` | The decisions and the pass/fail bar, set before training |
+| `PROMPT_train_cancel_model.md` | The prompt used to build the model |
+| `data/course/premium_retention_model_table_aug_nov_2026.csv` | The course table the model was trained on |
+| `train_cancel_model.ipynb` | XGBoost + Optuna training, baselines, SHAP, bar checks and scoring |
+| `models/`, `reports/`, `outputs/` | The model and tuned parameters, metrics and charts, and the November 1 scores and audit |
+| `MODEL_RESULTS.md` | **Result: fails the bar (AUC 0.658, top 10% at 1.23× the base rate). Don't ship as an offer ranking.** |
