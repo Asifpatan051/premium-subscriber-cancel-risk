@@ -1,0 +1,211 @@
+{
+  "N": 1248,
+  "K": 873,
+  "spend_usd": 15714.0,
+  "all_cancellers": {
+    "list_size": 873,
+    "cancellers_total": 260,
+    "caught": 249,
+    "random_baseline": 181.9,
+    "lift": 1.369,
+    "share_caught": 0.958,
+    "random_share": 0.7,
+    "random_95pct_range": [
+      169,
+      195
+    ],
+    "p_value": 0.0
+  },
+  "voluntary": {
+    "list_size": 873,
+    "cancellers_total": 233,
+    "caught": 223,
+    "random_baseline": 163.0,
+    "lift": 1.368,
+    "share_caught": 0.957,
+    "random_share": 0.7,
+    "random_95pct_range": [
+      151,
+      175
+    ],
+    "p_value": 0.0
+  },
+  "unknown": {
+    "list_size": 873,
+    "cancellers_total": 27,
+    "caught": 26,
+    "random_baseline": 18.9,
+    "lift": 1.377,
+    "share_caught": 0.963,
+    "random_share": 0.7,
+    "random_95pct_range": [
+      14,
+      23
+    ],
+    "p_value": 0.0008
+  },
+  "offers_to_stayers": 624,
+  "spend_on_stayers_usd": 11232.0,
+  "cost_per_canceller_caught": {
+    "model": 63.11,
+    "random": 86.4
+  },
+  "cost_per_voluntary_caught": {
+    "model": 70.47,
+    "random": 96.41
+  },
+  "gain_table": [
+    {
+      "top": "10%",
+      "group": "all",
+      "offers": 124,
+      "caught": 32,
+      "random_baseline": 25.8,
+      "lift": 1.239,
+      "share_caught": 0.123
+    },
+    {
+      "top": "10%",
+      "group": "voluntary",
+      "offers": 124,
+      "caught": 30,
+      "random_baseline": 23.2,
+      "lift": 1.296,
+      "share_caught": 0.129
+    },
+    {
+      "top": "20%",
+      "group": "all",
+      "offers": 249,
+      "caught": 72,
+      "random_baseline": 51.9,
+      "lift": 1.388,
+      "share_caught": 0.277
+    },
+    {
+      "top": "20%",
+      "group": "voluntary",
+      "offers": 249,
+      "caught": 65,
+      "random_baseline": 46.5,
+      "lift": 1.398,
+      "share_caught": 0.279
+    },
+    {
+      "top": "30%",
+      "group": "all",
+      "offers": 374,
+      "caught": 106,
+      "random_baseline": 77.9,
+      "lift": 1.36,
+      "share_caught": 0.408
+    },
+    {
+      "top": "30%",
+      "group": "voluntary",
+      "offers": 374,
+      "caught": 95,
+      "random_baseline": 69.8,
+      "lift": 1.361,
+      "share_caught": 0.408
+    },
+    {
+      "top": "50%",
+      "group": "all",
+      "offers": 624,
+      "caught": 178,
+      "random_baseline": 130.0,
+      "lift": 1.369,
+      "share_caught": 0.685
+    },
+    {
+      "top": "50%",
+      "group": "voluntary",
+      "offers": 624,
+      "caught": 160,
+      "random_baseline": 116.5,
+      "lift": 1.373,
+      "share_caught": 0.687
+    },
+    {
+      "top": "70%",
+      "group": "all",
+      "offers": 873,
+      "caught": 249,
+      "random_baseline": 181.9,
+      "lift": 1.369,
+      "share_caught": 0.958
+    },
+    {
+      "top": "70%",
+      "group": "voluntary",
+      "offers": 873,
+      "caught": 223,
+      "random_baseline": 163.0,
+      "lift": 1.368,
+      "share_caught": 0.957
+    },
+    {
+      "top": "100%",
+      "group": "all",
+      "offers": 1248,
+      "caught": 260,
+      "random_baseline": 260.0,
+      "lift": 1.0,
+      "share_caught": 1.0
+    },
+    {
+      "top": "100%",
+      "group": "voluntary",
+      "offers": 1248,
+      "caught": 233,
+      "random_baseline": 233.0,
+      "lift": 1.0,
+      "share_caught": 1.0
+    }
+  ],
+  "reasons": {
+    "skipped_non_enum_features": 442,
+    "frequency": {
+      "reason_1": {
+        "days_since_last_listen": 830,
+        "payment_method": 28,
+        "listening_minutes_30d": 15
+      },
+      "reason_2": {
+        "active_days_30d": 465,
+        "country": 84,
+        "listening_minutes_31_60d": 63,
+        "monthly_price": 53,
+        "days_since_last_listen": 42,
+        "support_contacts_90d": 36,
+        "payment_method": 32,
+        "tenure_months": 25,
+        "skip_rate_30d": 19,
+        "listening_minutes_61_90d": 16,
+        "listening_minutes_30d": 14,
+        "devices_used_30d": 9,
+        "offline_downloads_30d": 8,
+        "playlists_created_90d": 6,
+        "sessions_30d": 1
+      },
+      "reason_3": {
+        "listening_minutes_30d": 318,
+        "active_days_30d": 284,
+        "skip_rate_30d": 49,
+        "monthly_price": 48,
+        "playlists_created_90d": 37,
+        "listening_minutes_61_90d": 32,
+        "listening_minutes_31_60d": 31,
+        "tenure_months": 15,
+        "devices_used_30d": 15,
+        "support_contacts_90d": 12,
+        "country": 10,
+        "offline_downloads_30d": 9,
+        "payment_method": 8,
+        "sessions_30d": 3,
+        "payment_failures_90d": 2
+      }
+    }
+  }
+}

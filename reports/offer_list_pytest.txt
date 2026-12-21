@@ -1,0 +1,27 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0 -- /usr/local/bin/python3
+rootdir: /home/claude/repo
+plugins: anyio-4.15.1, platformdirs-4.13.5
+collecting ... collected 19 items
+
+tests/test_offer_list.py::test_1_utf8_no_bom PASSED                      [  5%]
+tests/test_offer_list.py::test_2_comma_delimiter_no_quotes PASSED        [ 10%]
+tests/test_offer_list.py::test_3_consistent_line_endings PASSED          [ 15%]
+tests/test_offer_list.py::test_4_exact_single_header PASSED              [ 21%]
+tests/test_offer_list.py::test_5_row_count PASSED                        [ 26%]
+tests/test_offer_list.py::test_5_row_count_spec_5000 XFAIL (Awaiting...) [ 31%]
+tests/test_offer_list.py::test_6_unique_ids PASSED                       [ 36%]
+tests/test_offer_list.py::test_7_no_blank_cells PASSED                   [ 42%]
+tests/test_offer_list.py::test_8_rank_order_and_scores_not_rising PASSED [ 47%]
+tests/test_offer_list.py::test_9_spend_total PASSED                      [ 52%]
+tests/test_offer_list.py::test_9_spend_total_spec_90000 XFAIL (Await...) [ 57%]
+tests/test_offer_list.py::test_subscriber_id_format_and_range PASSED     [ 63%]
+tests/test_offer_list.py::test_risk_rank_plain_integers PASSED           [ 68%]
+tests/test_offer_list.py::test_cancel_risk_score_four_decimals_in_range PASSED [ 73%]
+tests/test_offer_list.py::test_reasons_allowed_and_distinct PASSED       [ 78%]
+tests/test_offer_list.py::test_plan_type_allowed PASSED                  [ 84%]
+tests/test_offer_list.py::test_country_allowed PASSED                    [ 89%]
+tests/test_offer_list.py::test_offer_code PASSED                         [ 94%]
+tests/test_offer_list.py::test_discount_spend_fixed PASSED               [100%]
+
+======================== 17 passed, 2 xfailed in 0.06s =========================

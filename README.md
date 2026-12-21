@@ -38,3 +38,16 @@ After the drop, the leak check on training rows shows no column scoring near 0.9
 | `train_cancel_model.ipynb` | XGBoost + Optuna training, baselines, SHAP, bar checks and scoring |
 | `models/`, `reports/`, `outputs/` | The model and tuned parameters, metrics and charts, and the November 1 scores and audit |
 | `MODEL_RESULTS.md` | **Result: fails the bar (AUC 0.658, top 10% at 1.23× the base rate). Don't ship as an offer ranking.** |
+
+---
+
+## Stage 3: offer list for the December 2026 campaign
+| File | What it is |
+|---|---|
+| `PROMPT_build_offer_list.md` | The prompt used to build the list |
+| `Retention_Campaign_Tool_Offer_List_Import_Spec.md` | The import spec the list must meet |
+| `build_offer_list.py` | Builds `offer_list.csv` and measures cancellers caught compared with random |
+| `offer_list.csv` | **873 subscribers × $18.00 = $15,714.00** (November 1 risk deciles 1–7) |
+| `tests/test_offer_list.py` | Checks every spec rule: 17 passed, plus 2 expected fails for the spec's 5,000 rows and 90,000.00 total (awaiting approval) |
+| `reports/offer_list_lift.json`, `reports/offer_list_gain.png`, `reports/offer_list_pytest.txt` | The comparison with random, the gain chart and the test output |
+| `OFFER_LIST_NOTE.md` | **Catches 223 of 233 voluntary cancellers, against 163 expected at random (1.37×, p < 0.0001). Needs Daniel Okafor's approval for 873 rows.** |
