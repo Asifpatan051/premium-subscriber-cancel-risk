@@ -9,3 +9,4 @@ nbformat
 nbconvert
 ipykernel
 pytest
+streamlit==1.69.0

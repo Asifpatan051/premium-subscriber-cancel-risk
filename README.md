@@ -51,3 +51,19 @@ After the drop, the leak check on training rows shows no column scoring near 0.9
 | `tests/test_offer_list.py` | Checks every spec rule: 17 passed, plus 2 expected fails for the spec's 5,000 rows and 90,000.00 total (awaiting approval) |
 | `reports/offer_list_lift.json`, `reports/offer_list_gain.png`, `reports/offer_list_pytest.txt` | The comparison with random, the gain chart and the test output |
 | `OFFER_LIST_NOTE.md` | **Catches 223 of 233 voluntary cancellers, against 163 expected at random (1.37×, p < 0.0001). Needs Daniel Okafor's approval for 873 rows.** |
+
+---
+
+## Stage 4: searchable offer list dashboard
+Run with `streamlit run dashboard/app.py`.
+
+| File | What it is |
+|---|---|
+| `PROMPT_build_dashboard.md` | The prompt used to build the dashboard |
+| `Offer_List_Dashboard_Request.md` | Hannah Brooks's request |
+| `reason_messages.csv`, `message_variants.csv` | Hannah's reason-to-message table, word for word |
+| `dashboard/build_dashboard_data.py`, `dashboard/data/` | Status for each of the 5,000 extract subscribers, actual values for each reason, risk direction, and cancel rates by band |
+| `dashboard/app.py` | The Streamlit app: search by ID or rank, browse and filter, list total |
+| `tests/test_dashboard.py` | Hannah's nine review lookups with AppTest. All tests: 49 passed, 2 expected fails. |
+| `reports/dashboard_lookup_SUB-103545.png` | Screenshot of one lookup |
+| `DASHBOARD_NOTE.md` | How to run it, what was checked, and known gaps |

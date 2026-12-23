@@ -1,0 +1,20 @@
+reason_label,plain_english_reason,message_variant
+days_since_last_listen,Hasn't listened for a while,RE-ENGAGE
+listening_minutes_30d,Listening dropped in the last month,RE-ENGAGE
+listening_minutes_31_60d,Listening changed one to two months ago,RE-ENGAGE
+listening_minutes_61_90d,Listening changed two to three months ago,RE-ENGAGE
+sessions_30d,Opening the app less often,RE-ENGAGE
+active_days_30d,Fewer days listening this month,RE-ENGAGE
+offline_downloads_30d,Few or no offline downloads lately,RE-ENGAGE
+skip_rate_30d,Skipping a lot of tracks,DISCOVERY
+playlists_created_90d,Making few new playlists,DISCOVERY
+tenure_months,How long they have been a subscriber,LOYALTY
+monthly_price,What they pay each month now,PRICE-VALUE
+price_before_rise,What they paid before the price rise,PRICE-VALUE
+price_rise_email_opened,Read the price rise email,PRICE-VALUE
+plan_type,Which Premium plan they are on,PRICE-VALUE
+payment_failures_90d,Recent failed payments,PAYMENT-HELP
+payment_method,How they pay,PAYMENT-HELP
+support_contacts_90d,Contacted customer support recently,SUPPORT-FOLLOWUP
+devices_used_30d,Number of devices they listen on,GENERAL
+country,Which market they are in,GENERAL
