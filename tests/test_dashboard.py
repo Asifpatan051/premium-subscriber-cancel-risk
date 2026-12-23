@@ -146,3 +146,42 @@ def test_every_listed_reason_has_a_message_and_flag():
     for k in (1, 2, 3):
         assert set(m[f"reason_{k}"]) <= RAW_FEATURES
         assert set(m[f"reason_{k}_raises_risk"]) <= {"True", "False"}
+
+
+# ---------------- improvements: guide panel and download of the filtered table
+import sys  # noqa: E402
+sys.path.insert(0, str(ROOT / "dashboard"))
+from wording import FIELDS, Wording, load_data  # noqa: E402
+
+W = Wording(*load_data())
+
+
+def test_guide_panel_shows_with_live_numbers():
+    at = run(); g = W.guide_numbers()
+    assert at.expander[0].label == "How to use this list: which reasons to trust"
+    t = text(at)
+    assert "Trust the listening reasons." in t and "lapsed listeners from active ones" in t
+    assert f"{g['r1_lapsed']} of 873" in t and f"{g['n_lowers']} of the 2619" in t
+    assert "Treat everyone on the list as one group." in t and "Skip reasons marked ↓." in t
+    assert g["r1_lapsed"] == 830 and g["n_lowers"] == 485 and g["lead_reengage"] == 873
+
+
+@pytest.mark.parametrize("plan,country", [("All", "All"), ("Duo", "All"), ("All", "Brazil"), ("Family", "UK")])
+def test_download_matches_filtered_table(plan, country):
+    at = run(plan=plan, country=country)
+    btn = at.get("download_button")
+    shown = browse(at)
+    assert len(btn) == 1 and btn[0].proto.label == f"Download these {len(shown)} rows (CSV)"
+    exp = W.export_frame(W.filter(plan, country))
+    assert list(exp.columns[:10]) == FIELDS
+    assert list(exp.subscriber_id) == list(shown.subscriber_id)                  # same rows, same rank order
+    src = OFFER.set_index("subscriber_id").loc[exp.subscriber_id].reset_index()
+    assert exp[FIELDS].equals(src[FIELDS])                                         # ten fields exactly as the file
+    assert not set(exp.filter(like="plain_english").stack()) & RAW_FEATURES        # plain English only
+    assert W.export_name(plan, country) == f"offer_list_dec2026_plan-{plan.lower()}_country-{country.lower()}.csv"
+
+
+def test_download_flags_reasons_that_lower_risk():
+    exp = W.export_frame(W.offer)
+    n_low = sum((exp[f"reason_{k}_message_variant"] == "lowers risk - don't lead with this").sum() for k in (1, 2, 3))
+    assert n_low == 485 and set(exp.lead_with.str.split().str[0]) == {"RE-ENGAGE"}

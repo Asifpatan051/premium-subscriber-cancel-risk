@@ -63,7 +63,7 @@ Run with `streamlit run dashboard/app.py`.
 | `Offer_List_Dashboard_Request.md` | Hannah Brooks's request |
 | `reason_messages.csv`, `message_variants.csv` | Hannah's reason-to-message table, word for word |
 | `dashboard/build_dashboard_data.py`, `dashboard/data/` | Status for each of the 5,000 extract subscribers, actual values for each reason, risk direction, and cancel rates by band |
-| `dashboard/app.py` | The Streamlit app: search by ID or rank, browse and filter, list total |
-| `tests/test_dashboard.py` | Hannah's nine review lookups with AppTest. All tests: 49 passed, 2 expected fails. |
-| `reports/dashboard_lookup_SUB-103545.png` | Screenshot of one lookup |
+| `dashboard/app.py`, `dashboard/wording.py` | The Streamlit app and its wording: search by ID or rank, a "how to use this list" panel, browse and filter, CSV download of the filtered rows, list total |
+| `tests/test_dashboard.py` | Hannah's nine review lookups with AppTest. Also checks the guide panel and the download. All tests: 55 passed, 2 expected fails. |
+| `reports/dashboard_lookup_SUB-103545.png`, `reports/dashboard_guide_panel.png`, `reports/dashboard_browse_download.png` | Screenshots: one lookup, the guide panel, and the browse table with its download button |
 | `DASHBOARD_NOTE.md` | How to run it, what was checked, and known gaps |
